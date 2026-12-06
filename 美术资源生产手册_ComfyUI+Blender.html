@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美术资源生产手册 · ComfyUI + Blender</title>
+<style>
+:root{
+  --bg:#0a0d14;--panel:#111722;--panel2:#161e2c;--line:#243047;
+  --gold:#d4af37;--cyan:#4fd6e8;--red:#c0392b;--green:#3fa88a;--amber:#d68910;
+  --text:#e6e1d2;--muted:#8c93a3;--dim:#5c6575;--violet:#9b7fd4;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.72}
+.wrap{max-width:1120px;margin:0 auto;padding:48px 28px 90px}
+header{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:32px;position:relative}
+header::after{content:"";position:absolute;bottom:-1px;left:0;width:140px;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.eyebrow{font-family:monospace;font-size:11px;letter-spacing:5px;color:var(--cyan);margin-bottom:12px}
+h1{font-size:29px;letter-spacing:2px;color:var(--gold);margin-bottom:10px}
+.sub{color:var(--muted);font-size:13px}
+h2{font-size:21px;color:var(--gold);letter-spacing:2px;margin:46px 0 6px;padding-left:14px;border-left:3px solid var(--gold)}
+h2 .en{font-family:monospace;font-size:10px;color:var(--dim);letter-spacing:3px;display:block;margin-top:2px;font-weight:400}
+h3{font-size:15px;color:var(--cyan);letter-spacing:1px;margin:26px 0 8px}
+p{margin:9px 0;color:#cfcabd;font-size:14px}
+.lead{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:0 6px 6px 0;padding:16px 20px;margin:16px 0}
+.lead b{color:var(--cyan)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0}
+.card h4{font-size:14px;color:var(--gold);margin-bottom:8px;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.tag{display:inline-block;font-family:monospace;font-size:10px;padding:2px 8px;border-radius:3px;letter-spacing:1px;margin-right:6px}
+.t-c{background:rgba(79,214,232,.14);color:var(--cyan);border:1px solid rgba(79,214,232,.4)}
+.t-b{background:rgba(155,127,212,.14);color:var(--violet);border:1px solid rgba(155,127,212,.4)}
+.t-p0{background:rgba(192,57,43,.2);color:#ff7a6b;border:1px solid rgba(192,57,43,.5)}
+.t-p1{background:rgba(214,137,16,.2);color:#e8a94a;border:1px solid rgba(214,137,16,.5)}
+.tip{background:rgba(214,137,16,.07);border:1px solid rgba(214,137,16,.25);border-radius:5px;padding:10px 14px;font-size:12.5px;color:#d9c39c;margin:10px 0}
+.tip b{color:var(--amber)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12.5px}
+th{background:var(--panel2);color:var(--gold);text-align:left;padding:9px 11px;border:1px solid var(--line);font-weight:600;letter-spacing:.5px}
+td{padding:8px 11px;border:1px solid var(--line);color:#c6c1b4;vertical-align:top}
+tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+code{font-family:Consolas,monospace;font-size:11.5px;color:var(--cyan);background:rgba(79,214,232,.08);padding:1px 5px;border-radius:3px}
+.prompt{background:#080b11;border:1px solid var(--line);border-radius:5px;padding:12px 14px;margin:8px 0;font-family:Consolas,monospace;font-size:11.5px;color:#a8d8c0;line-height:1.65;word-break:break-word;white-space:pre-wrap}
+.cmd{background:#080b11;border:1px solid var(--line);border-radius:5px;padding:12px 14px;margin:8px 0;font-family:Consolas,monospace;font-size:11.5px;color:#d7c48a;line-height:1.7;word-break:break-all;white-space:pre-wrap}
+.black{color:var(--dim);font-size:11px;font-family:monospace}
+.step{display:flex;gap:14px;margin:12px 0;align-items:flex-start}
+.step .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--panel2);border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:monospace;font-size:13px}
+.step .c{flex:1}
+.step .c b{color:var(--text)}
+footer{margin-top:54px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--dim);font-family:monospace;letter-spacing:1px}
+.pill{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:11px;color:var(--muted);margin:3px 5px 3px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">PRODUCTION PIPELINE · LOCAL TOOLCHAIN</div>
+  <h1>美术资源生产手册 · ComfyUI + Blender</h1>
+  <div class="sub">环境已验证：<b>ComfyUI 0.46.3</b>（RTX 5060 Ti 8G，Z-Image Turbo / Qwen-Image 2.1）　·　<b>Blender 5.3</b>（C:\Program Files\Blender Foundation\Blender 5.3）　·　适用《财富轮回》与《回声边境》</div>
+</header>
+
+<div class="lead">
+<b>分工原则：</b>凡是"最终呈现在屏幕上、不需要实时交互"的平面资产 → <b>ComfyUI</b>（立绘/背景/插画/UI 底图）；凡是"需要在 Unity 里旋转、碰撞、受光、被粒子附着"的立体资产 → <b>Blender</b>（场地/低模角色/道具）。中间的灰色地带（如 3D 角色的贴图、Boss 立绘转面部贴图）用"AI 出图 → Blender 贴回来"的混合流。
+</div>
+
+<div class="tip"><b>实测样张已出（2026-12-06）：</b>庄家 Boss 富豪形态 <code>seed 4401</code> 用下方 prompt 在 Z-Image Turbo / 768×1024 / 19 秒生成成功，画风为写实赌场庄家+黑西装+金色轮盘+暗红金色调+轻微故障条纹，贴合设定。样张存于工作区 <code>美术样张/庄家Boss_富豪形态_seed4401.png</code>。<b>注意：</b>轮盘数字有 AI 扭曲，做立绘可用，若做 3D 贴图需手动修数字或改用 Blender 生成盘面。</div>
+
+<h2>一、工具链调用速查<span class="en">QUICK REFERENCE</span></h2>
+
+<div class="grid">
+<div class="card"><h4>ComfyUI（Z-Image Turbo，默认引擎）</h4>
+<div class="cmd">cd C:\Users\zhouy\WorkBuddy\2026-10-30-21-48-21\comfyui-bridge
+python comfy_bridge.py txt2img \
+  --prompt "英文提示词" \
+  --w 768 --h 1024 --steps 8 --cfg 1.0 --seed 4401</div>
+<p class="black">CFG 必须 1.0 · 8GB 显存建议 512–768 · 首次加载约 2–3 分钟，驻留后 768×1024 约 50 秒</p>
+</div>
+<div class="card"><h4>ComfyUI（Qwen-Image 2.1，写实/中文文字首选）</h4>
+<div class="cmd">python qwen21_official_wf.py --prompt "提示词" \
+  --w 1024 --h 1328 --steps 25 --cfg 1.0 --seed 2026 --out q21.json
+python comfy_bridge.py run --workflow q21.json --out outputs</div>
+<p class="black">三件套缺一不可：qwen_image_2.1_int8 + qwen3vl_8b_int8(CLIP) + qwen_vae_bf16 · euler+simple · 中文排版近乎无误</p>
+</div>
+</div>
+
+<div class="tip"><b>显存坑：</b>生成前若 <code>status</code> 显示可用 &lt;2GB，先 POST <code>/free {"unload_models":true,"free_memory":true}</code> 清显存，否则单张可能拖到 20 分钟。<b>不要用</b> sulphur_dev / flux2_dev / wan2.2（29–35GB，8G 显存跑不动）。</div>
+
+<h2>二、ComfyUI 出图清单（含逐资产 Prompt）<span class="en">2D ASSET PROMPTS</span></h2>
+
+<h3>《财富轮回》—— 先做能玩得像样最小集</h3>
+
+<div class="card">
+<h4><span class="tag t-p0">P0</span>1. 命运庄家 · 富豪形态（Boss 立绘）</h4>
+<p>用途：Boss 战主视觉、结局 UI、可做 3D 面部贴图底稿。竖版全身/半身。</p>
+<div class="prompt">dark realistic cinematic character concept art, a wealthy casino boss in a sharp tailored black suit with gold accents, standing behind a roulette table, scattered gold coins and chips, opulent yet sinister, heavy chiaroscuro lighting, warm gold and crimson tones, subtle digital glitch artifacts, dystopian noir atmosphere, highly detailed face, determined greedy expression, dramatic composition, vertical portrait</div>
+<p class="black">seed 4401 · 768×1024 · Z-Image Turbo · 建议再出 seed 4402/4403 三选一</p>
+</div>
+
+<div class="card">
+<h4><span class="tag t-p0">P0</span>2. 命运庄家 · 穷鬼形态（真结局对立面）</h4>
+<p>关键：与富豪形态形成同一人物的强反差——洗去铅华、精瘦、呼吸孔般的眼神。</p>
+<div class="prompt">dark realistic cinematic character concept art, the SAME casino boss as a destitute wanderer, gaunt hollow cheeks, torn faded clothes, empty pockets, standing in the same roulette arena but cold and empty, pale blue desaturated lighting, liberated yet haunted expression, subtle digital glitch artifacts, dystopian noir, highly detailed face, dramatic composition, vertical portrait</div>
+<p class="black"><b>实测教训</b>：同 seed 4401 直接换 prompt，富豪形态是中年西装男，穷鬼形态变成干瘦老人——<b>纯 txt2img 换词锁不住脸</b>。正确做法：以富豪形态图为参考走 <b>img2img + denoise 0.35–0.45</b>，或用角色 LoRA 锁身份。样张两张均存于 <code>美术样张/</code> 供对比。</p>
+</div>
+
+<div class="card">
+<h4><span class="tag t-p0">P0</span>3. 持刀劫匪 / 流浪狗（敌人立绘）</h4>
+<div class="prompt">dark realistic game enemy concept art, a desperate knife-wielding thug in a grimy industrial slum, ragged jacket, worn blade, aggressive lunge pose, cold harsh lighting, motion blur, gritty textures, noir atmosphere, full body, transparent-friendly plain dark background</div>
+<p class="black">狗：把 thug 段替换为 "a feral stray dog, ribs showing, matted fur, aggressive snarl, industrial slum alley"</p>
+</div>
+
+<div class="card">
+<h4><span class="tag t-p1">P1</span>4. 场景背景三张（底城 / 销金窟 / 轮盘竞技场）</h4>
+<div class="prompt">dark realistic environment concept art, a gritty underground industrial slum alley at night, flickering neon signs, wet pavement reflections, steam vents, oppressive architecture, cinematic wide composition, muted colors with warm accent lights, game background, no characters</div>
+<p class="black">销金窟：luxury underground casino lounge, velvet, gold, chandeliers, decadent and corrupt　·　竞技场：abandoned grand casino hall with a giant central roulette wheel, 24-meter diameter, dramatic overhead lighting</p>
+</div>
+
+<div class="card">
+<h4><span class="tag t-p1">P1</span>5. 结局插画（真/假结局各一）</h4>
+<div class="prompt">cinematic ending illustration, a lone figure walking away from a collapsing opulent casino into cold dawn light, sense of liberation and loss, wide cinematic composition, gold and ash color palette, melancholic, high detail, game ending artwork</div>
+</div>
+
+<h3>《回声边境》—— 只补增量，现有 8+3 张不重做</h3>
+
+<div class="card">
+<h4><span class="tag t-p1">P1</span>6. 觉醒态立绘 ×8（复用现有角色一致性）</h4>
+<p><b>✅ 已实测验证（2026-12-06）：</b>用 Qwen-Image 2.1 参考图重绘（<code>qwen_edit_plus_wf.py --ref 原立绘</code>）能保住同一张脸并叠加觉醒层，玛拉样张通过。模型驻留后<b>单张约 17 秒</b>，8 张批量约 2–3 分钟。</p>
+<div class="prompt">Keep the EXACT same character from the reference image: identical facial features, same hairstyle and hair color, same face shape, same scars or marks, same costume, same pose and same background composition. Transform ONLY the character's state into AWAKENED: eyes glowing with intense cyan-teal supernatural light, bright digital glitch scan lines and RGB distortion fragments streak across the face, hair and shoulders, faint holographic displacement around the eyes, cool cyan rim lighting blended with the original scene lighting, heavier chiaroscuro, more menacing otherworldly expression, same dark realistic cinematic painting style with subtle glitch art, subtle film grain, vertical portrait</div>
+<p class="black">要点：① 原立绘先转 PNG 放进 ComfyUI <code>input/</code> 目录，工作流按文件名引用；② 尺寸用 768×1152（贴合原图 2:3），steps 25 / cfg 1.0 / seed 4401；③ <b>构图会漂移</b>（玛拉从半身变近景特写、酒杯换位），但五官和服装识别度稳定——如果游戏里觉醒态要与常态严格对位，需后期裁切对齐或改用角色 LoRA；④ 批量脚本已固化：<code>美术资源/batch_echo_awakened.py</code>，一条命令出全部 8 张。</p>
+</div>
+
+<div class="card">
+<h4><span class="tag t-p1">P1</span>7. 结局插画 ×5（现在共用一张背景）—— ✅ 已完成</h4>
+<p><b>✅ 已实测产出（2026-12-06）：</b>5 张结局专属插画全部通过质量检查，存于 <code>美术样张/回声边境结局插画/</code>。原型第 922 行 <code>endingBg</code> 原指向 <code>IMG.bg_square</code>（5 结局共用广场图），现可用这 5 张替换。批量脚本 <code>美术资源/batch_echo_endings.py</code>，Z-Image Turbo txt2img / 1024×576 横版 / 8 步 / seed 8821+，首张含加载 140s、后续约 35s/张。</p>
+<p class="black"><b>实测注意：</b>Z-Image 对画面内招牌文字控制不住（焚城图中招牌出现乱码"TARJAVA"）——prompt 已加 <code>no text</code> 仍无法完全避免；若结局画面要干净，后期用模糊/贴图覆盖招牌，或改用 Qwen 重绘。空循环图的"风滚草"弱化为远处扬尘，但空旷循环氛围到位。</p>
+<table>
+<thead><tr><th>结局</th><th>Prompt 核心句</th></tr></thead>
+<tbody>
+<tr><td>镜像 THE MIRROR</td><td>a visitor staring at a mirrored wristband, countless reflections of the same face, cyan data streams, existential horror</td></tr>
+<tr><td>焚城 THE BURNING</td><td>a Western town engulfed in flames, silhouettes in the fire, orange inferno against black smoke, apocalyptic</td></tr>
+<tr><td>逃离 THE EXODUS</td><td>a group walking through an open gate into real green wilderness, a discarded wristband on the threshold, hopeful dawn</td></tr>
+<tr><td>暴君 THE TYRANT</td><td>a lone figure on a balcony overlooking a perfectly restored fake town, cold red control lights, oppressive order</td></tr>
+<tr><td>空循环 THE EMPTY LOOP</td><td>an empty windblown town street at golden hour, single tumbleweed, no people, melancholic repetition</td></tr>
+</tbody>
+</table>
+<p class="black">统一前缀：<code>dark realistic cinematic concept art, Western frontier town trapped in a simulation, glitch artifacts,</code> + 上表核心句 · 1024×576 横版</p>
+</div>
+
+<h2>三、Blender 建模清单（3D 资产规格）<span class="en">3D ASSET SPECS</span></h2>
+
+<div class="card">
+<h4><span class="tag t-b">3D</span><span class="tag t-p0">P0</span>1. 轮盘竞技场（Ø24m）</h4>
+<table>
+<thead><tr><th>项</th><th>规格</th></tr></thead>
+<tbody>
+<tr><td>尺寸</td><td>地面直径 24m（对应原文档取舍），Boss 居中，安全区 2–4 个对角分布</td></tr>
+<tr><td>结构</td><td>中央轮盘盘面 + 环形看台 + 4 根立柱；安全角用独立 GameObject 便于拖<code>safeZoneCenters</code></td></tr>
+<tr><td>安全区标记</td><td>绿圈用独立平面 Mesh + 自发光材质（非贴图），方便脚本 <code>ShowSafeZone</code> 控制显隐</td></tr>
+<tr><td>面数</td><td>&lt;8000 tris（含看台），Unity 移动端/PC 友好</td></tr>
+<tr><td>材质</td><td>1 张 AI 生成的石材/金属贴图（ComfyUI 出）平铺 + 2 个纯色自发光材质</td></tr>
+<tr><td>导出</td><td>FBX（Unity）或 GLB（网页预览）· 单位 m · 应用变换 · 只勾选 Mesh + Material</td></tr>
+</tbody>
+</table>
+<p class="black"><b>已产出（2026-12-06）：</b><code>美术资源/arena_builder.py</code>（可复用脚本）+ <code>roulette_arena.fbx</code>（318KB，55 网格，~10128 tris）+ <code>roulette_arena_preview.png</code>（渲染预览）。实测渲染结构清晰：金圈/36 格/4 绿圈/红色核心/看台立柱均可见。待优化：绿圈与红黑格有重叠感、核心偏小、材质偏平——可在脚本里调 <code>major_radius</code>（绿圈外移）、<code>radius</code>（核心放大）、加粗糙度贴图。</p>
+<div class="tip"><b>Blender 5.x 坑：</b>材质节点默认名不再是 "Principled BSDF"，<code>nt.nodes.get("Principled BSDF")</code> 会返回 None 导致 <code>AttributeError</code>。改用按类型查找：<code>next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)</code>，脚本已修。</div>
+</div>
+
+<div class="card">
+<h4><span class="tag t-b">3D</span><span class="tag t-p0">P0</span>2. 敌人低模：劫匪 / 流浪狗</h4>
+<p>规格：&lt;3000 tris / 个 · 单骨骼或简单骨架（步行动画可后期加）· 材质用 ComfyUI 出的敌人立绘裁切贴图 · 碰撞体在 Unity 侧加 CapsuleCollider，Tag=Enemy（对应 <code>EnemyAI.cs</code> / <code>ThreatController.cs</code> 的 <code>prefab</code> 字段）。</p>
+</div>
+
+<div class="card">
+<h4><span class="tag t-b">3D</span><span class="tag t-p1">P1</span>3. 庄家 Boss 3D 模型（双形态共用骨架）</h4>
+<p>规格：&lt;6000 tris · 两个材质槽（Rich / Poor 切换）· 面部可用 ComfyUI 立绘做贴图 · 破绽核心单独物体（挂 <code>BossBreakWindow.coreMarker</code>）· 施舍金币/金钱风暴粒子在 Unity VFX Graph 做，Blender 只出金币单枚模型。</p>
+</div>
+
+<div class="card">
+<h4><span class="tag t-b">3D</span><span class="tag t-p1">P1</span>4. 交互道具（搬砖堆/彩票摊/西装店/技能店/传送门）</h4>
+<p>规格：每个 &lt;1500 tris · 统一风格（低多边形 + AI 贴图）· 挂 <code>InteractableObjects.cs</code>，Collider 勾 Is Trigger · 传送门额外给环形发光材质。</p>
+</div>
+
+<h3>Blender 批处理脚本模板（可复用）</h3>
+<div class="cmd"># 运行：blender -b -P build_asset.py -- --out "C:/out/arena.fbx"
+import bpy, sys, argparse
+args = sys.argv[sys.argv.index("--")+1:]
+ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True)
+a = ap.parse_args(args)
+bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete()
+# ---- 在这里用 bpy.ops.mesh.primitive_* 搭建几何 ----
+bpy.ops.mesh.primitive_cylinder_add(radius=12, depth=0.3, location=(0,0,0))  # 轮盘 Ø24m
+bpy.context.object.name = "RouletteFloor"
+bpy.ops.object.select_all(action="SELECT")
+bpy.ops.export_scene.fbx(filepath=a.out, apply_unit_scale=True,
+                         use_selection=True, bake_space_transform=True)</div>
+<p class="black">把几何段替换为不同资产即可复用；FBX 导入 Unity 后按 README 第三节挂载清单拖引用。</p>
+
+<h2>四、AI 出图 → Blender 贴图 混合流<span class="en">HYBRID TEXTURE FLOW</span></h2>
+<div class="step"><div class="n">1</div><div class="c"><b>ComfyUI 出正交 views</b> —— 出图时 prompt 加 <code>orthographic front view, flat lighting, plain background</code>，得到无透视的角色/道具贴图底稿。</div></div>
+<div class="step"><div class="n">2</div><div class="c"><b>Blender UV 展开</b> —— 低模建好后 Smart UV Project，把 AI 图作为 Image Texture 节点贴到 Base Color。</div></div>
+<div class="step"><div class="n">3</div><div class="c"><b>自发光分层</b> —— 绿圈/破绽核心/传送门环用 Emission 材质单独物体，脚本可直接控制显隐，不混在贴图里。</div></div>
+<div class="step"><div class="n">4</div><div class="c"><b>导出与挂载</b> —— FBX 进 Unity <code>Assets/FortuneCycle/Resources/Prefab/</code>，按 README 拖进 <code>attackPool</code> / <code>safeZoneCenters</code> / <code>EnemyAI</code>。</div></div>
+
+<div class="tip"><b>一致性技巧（已实测修正）：</b><br>
+① <b>失败做法</b>：同 seed 4401 只换 prompt——富豪是中年西装男，穷鬼变干瘦老人，<b>锁不住脸</b>。<br>
+② <b>有效做法</b>：用 <code>qwen_edit_plus_wf.py --ref 富豪形态.png</code> 走参考图重绘（Qwen-Image 2.1，25 步，约 1m55s），出图保留了窄脸/深发/深眼窝/胡茬，是"同一个人被摧毁"的观感。<br>
+③ <b>完全锁脸</b>：需角色 LoRA（10–20 张该角色多角度图训练）。参考图重绘是"特征引导"非像素级锁定。<br>
+④ 参考图须先放入 ComfyUI 的 <code>input/</code> 目录（本机路径 <code>D:\download\ComfyUI_windows_portable_nvidia\ComfyUI_windows_portable\ComfyUI\input\</code>），工作流里 <code>LoadImage</code> 按文件名引用。</div>
+
+<h2>五、执行顺序<span class="en">EXECUTION ORDER</span></h2>
+<div class="card">
+<p><span class="pill">Step 1 · ComfyUI</span>庄家双形态 + 劫匪/狗 → 出 3 选 1 样张，确认画风</p>
+<p><span class="pill">Step 2 · ComfyUI</span><b>✅ 已完成</b>回声边境觉醒态：玛拉模板验证通过 → <code>batch_echo_awakened.py</code> 批量 8 张（含玛拉）</p>
+<p><span class="pill">Step 3 · Blender</span>轮盘竞技场（P0，最大件）→ 导出 FBX 进 Unity 看比例</p>
+<p><span class="pill">Step 4 · ComfyUI</span><b>✅ 结局插画 5 张已完成</b>（<code>batch_echo_endings.py</code>）；场景背景 3 张已有原生素材，暂不需重做</p>
+<p><span class="pill">Step 5 · Blender</span>敌人低模 + 道具 + Boss 模型 + AI 贴图回流</p>
+<p><span class="pill">Step 6 · Unity</span>挂引用、接 VFX、跑通验证链路</p>
+</div>
+
+<footer>工具环境实测：ComfyUI 0.46.3 / RTX 5060 Ti 8G / 7.4GB 可用 · Blender 5.3 已安装　|　Prompt 为英文（Z-Image Turbo 最佳）　|　2026-12-06</footer>
+
+</div>
+</body>
+</html>
