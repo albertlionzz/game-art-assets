@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>双项目优化与美术资源评估 · 财富轮回 × 回声边境</title>
+<style>
+:root{
+  --bg:#0a0d14;--panel:#111722;--panel2:#161e2c;--line:#243047;
+  --gold:#d4af37;--gold-dim:#7c6624;--cyan:#4fd6e8;--red:#c0392b;
+  --green:#3fa88a;--amber:#d68910;--text:#e6e1d2;--muted:#8c93a3;--dim:#5c6575;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+.wrap{max-width:1080px;margin:0 auto;padding:48px 28px 90px}
+header{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:36px;position:relative}
+header::after{content:"";position:absolute;bottom:-1px;left:0;width:120px;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.eyebrow{font-family:monospace;font-size:11px;letter-spacing:5px;color:var(--cyan);margin-bottom:12px}
+h1{font-size:30px;letter-spacing:2px;color:var(--gold);font-weight:700;margin-bottom:10px}
+.sub{color:var(--muted);font-size:13px}
+.sub b{color:var(--text);font-weight:500}
+h2{font-size:21px;color:var(--gold);letter-spacing:2px;margin:48px 0 8px;padding-left:14px;border-left:3px solid var(--gold)}
+h2 .en{font-family:monospace;font-size:10px;color:var(--dim);letter-spacing:3px;display:block;margin-top:2px;font-weight:400}
+h3{font-size:15px;color:var(--cyan);letter-spacing:1px;margin:28px 0 10px}
+p{margin:10px 0;color:#cfcabd;font-size:14px}
+.lead{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:18px 22px;margin:18px 0 8px}
+.lead b{color:var(--gold)}
+.callout{background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.35);border-radius:6px;padding:14px 18px;margin:16px 0;font-size:13px;color:#e8c4bd}
+.callout b{color:#ff7a6b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.card h4{font-size:14px;color:var(--gold);margin-bottom:10px;letter-spacing:1px}
+.card ul{margin-left:18px;font-size:13px;color:#c9c4b6}
+.card li{margin:5px 0}
+.tag{display:inline-block;font-family:monospace;font-size:10px;padding:2px 8px;border-radius:3px;letter-spacing:1px;margin-right:6px}
+.t-p0{background:rgba(192,57,43,.2);color:#ff7a6b;border:1px solid rgba(192,57,43,.5)}
+.t-p1{background:rgba(214,137,16,.2);color:#e8a94a;border:1px solid rgba(214,137,16,.5)}
+.t-p2{background:rgba(92,101,117,.2);color:#9aa3b5;border:1px solid rgba(92,101,117,.5)}
+.t-ok{background:rgba(63,168,138,.15);color:var(--green);border:1px solid rgba(63,168,138,.4)}
+table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:13px}
+th{background:var(--panel2);color:var(--gold);font-weight:600;text-align:left;padding:10px 12px;border:1px solid var(--line);letter-spacing:1px;white-space:nowrap}
+td{padding:9px 12px;border:1px solid var(--line);color:#c6c1b4;vertical-align:top}
+tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+td b{color:var(--text);font-weight:600}
+code{font-family:monospace;font-size:12px;color:var(--cyan);background:rgba(79,214,232,.08);padding:1px 5px;border-radius:3px}
+.num{font-family:monospace;color:var(--dim);font-size:12px}
+.route{display:flex;gap:0;flex-wrap:wrap;margin:16px 0}
+.route .step{flex:1;min-width:150px;background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:5px;margin:4px;position:relative}
+.route .step .n{font-family:monospace;color:var(--gold);font-size:11px;letter-spacing:2px;margin-bottom:6px}
+.route .step .d{font-size:13px;color:#c9c4b6}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--dim);font-family:monospace;letter-spacing:1px}
+.hl{color:var(--gold);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">PROJECT REVIEW · 2026-12-06</div>
+  <h1>双项目优化与美术资源评估</h1>
+  <div class="sub">对象：<b>《财富轮回：穷途末路》</b>（Unity 工程 v3.1 + Web 原型） × <b>《回声边境》</b>（可玩原型 v3）　·　结论先行，清单可逐条执行</div>
+</header>
+
+<div class="lead">
+<b>一句话结论：</b>两个项目都<b>不是 UE 工程</b>（一个是 Unity+Canvas，一个是纯网页）。<b>财富轮回</b>逻辑已闭环、美术近乎为零，重点是补 P0 美术 + 开场视听 + 定稿 3 个数值；<b>回声边境</b>美术已到位（11 张 AI 图、画风统一），重点是把 1.2MB 内联图拆出去、修打字机竞态、补存档与觉醒态立绘。<b>真正"非 UE 不可"的资源几乎没有</b>——按资源类型选工具，比绑定某个引擎更省事。
+</div>
+
+<div class="callout">
+<b>关于"本地 UE 生成美术资源"的歧义：</b>当前两个工程里都没有 UE 项目文件。若你指<b>本地 AI 出图</b>（你有 ComfyUI + 5060 Ti 8G），下方清单大部分可直接落地；若指<b>用虚幻引擎制作美术</b>，只有财富轮回的 3D 场景/角色/Niagara 粒子适合，但导入 Unity 有材质兼容成本；若指<b>把项目迁移到 UE</b>，等于重写 37 个 C# 脚本，不建议。详见第三节。
+</div>
+
+<h2>一、财富轮回：穷途末路<span class="en">FORTUNE CYCLE · 资产审计</span></h2>
+
+<h3>现状盘点</h3>
+<div class="grid">
+  <div class="card"><h4>✅ 已完成（可信）</h4><ul>
+    <li>37 个 C# 脚本，P0 致命 5 处 + 关键 P1/P2 全修，命名空间统一</li>
+    <li>Web 原型 17+12 项自动化通过，零 console 错误</li>
+    <li>数值口径 v3 千级重定标，逐行对齐工程（money / heat 分家）</li>
+    <li>设计层"财富即原罪→散尽方自由"情绪闭环成立</li>
+  </ul></div>
+  <div class="card"><h4>⚠️ 核心缺口</h4><ul>
+    <li><b>美术几乎为零</b>：Web 是纯 Canvas 几何色块，Unity 的 <code>Resources/Prefabs</code> 空目录</li>
+    <li>无音频系统（开场 5 段音效、BGM 全是空钩子）</li>
+    <li>开场演出只有文字+遮罩，震屏/顿帧/运镜未接</li>
+    <li>旁路漏洞未决策，3 个 [PLACEHOLDER] 数值未定稿</li>
+  </ul></div>
+</div>
+
+<h3>优化清单（代码 / 设计层）</h3>
+<table>
+<thead><tr><th>级</th><th>项</th><th>问题与动作</th></tr></thead>
+<tbody>
+<tr><td><span class="tag t-p0">P0</span></td><td>旁路漏洞</td><td><code>BossFormUtil.FromRun</code> 判 <code>freeHand || money≤0 → Poor</code>，<b>空手进厂白拿真结局</b>。需拍板：堵死（只看 freeHand）还是保留为隐藏路线。</td></tr>
+<tr><td><span class="tag t-p0">P0</span></td><td>数值定稿</td><td>彩票保底（第 4 次必中）、Boss 除数 20000、剧情杀节奏——纸面表留空，实测后回填。</td></tr>
+<tr><td><span class="tag t-p1">P1</span></td><td>开场视听</td><td>7.5 秒 4 镜的分镜表已标钩子，但 <code>OpeningSequencer.cs</code> 无 Audio 调用、震屏/顿帧/打字机未接。演出张力减半。</td></tr>
+<tr><td><span class="tag t-p1">P1</span></td><td>音频系统</td><td>全工程零音频。至少补 5 段开场音 + 金币/脚步/重击音 + 底城 BGM。</td></tr>
+<tr><td><span class="tag t-p1">P1</span></td><td>进度存档</td><td>轮回次数与 flag 无持久化，关掉即丢。</td></tr>
+<tr><td><span class="tag t-p2">P2</span></td><td>Boss 强度反馈</td><td><code>_powerScale</code> 只在 <code>Start()</code> 算一次；查封令/贪婪之手扣钱后 Boss 不变弱，"钱多Boss强"缺动态反馈。</td></tr>
+<tr><td><span class="tag t-p2">P2</span></td><td>空实现钩子</td><td><code>ShowSafeZone/HideSafeZone</code>、<code>PlayHandWaveVfx</code> 均为空方法——绿圈安全区没有视觉表现。</td></tr>
+<tr><td><span class="tag t-p2">P2</span></td><td>换装/伤害文案</td><td>西装只是 <code>renderer.material.color=red</code> 改色；查封写"等额伤害"实为必死，文案需对齐。</td></tr>
+</tbody>
+</table>
+
+<h3>美术资源清单（几乎全部需新建）</h3>
+<table>
+<thead><tr><th>资源</th><th>用途</th><th>推荐生产方式</th><th>级</th></tr></thead>
+<tbody>
+<tr><td><b>命运庄家 Boss（双形态）</b></td><td>富豪 / 穷鬼两形态，核心视觉</td><td>2D: ComfyUI 立绘　3D: Blender/AI3D</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td><b>持刀劫匪 / 流浪狗</b></td><td>tier1/2 与 tier0 敌人</td><td>2D 序列帧 或 低模 3D</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td><b>轮盘竞技场（Ø24m）</b></td><td>Boss 场景，红绿安全区语义固定</td><td>Blender 建模 / UE PCG 生成后导出</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td><b>安全区绿圈 / 破绽发光核心</b></td><td>Boss 机制的可视化判定</td><td>引擎粒子 + Shader（Unity VFX Graph）</td><td><span class="tag t-p0">P0</span></td></tr>
+<tr><td>玩家角色（基础+西装态）</td><td>主角与换装反馈</td><td>ComfyUI 立绘 / Blender 低模</td><td><span class="tag t-p1">P1</span></td></tr>
+<tr><td>K 先生</td><td>关键对话 NPC</td><td>ComfyUI 立绘 / 低模</td><td><span class="tag t-p1">P1</span></td></tr>
+<tr><td>底城巷子 / 销金窟</td><td>Scene_01 / Scene_02</td><td>ComfyUI 背景 或 3D 场景</td><td><span class="tag t-p1">P1</span></td></tr>
+<tr><td>交互物（砖堆/彩票摊/商店/传送门）</td><td>场景交互</td><td>AI 出图 / 3D 道具</td><td><span class="tag t-p1">P1</span></td></tr>
+<tr><td>金币 VFX / 金钱风暴 / 施舍金币</td><td>Boss 招式表现</td><td>引擎粒子（Niagara / VFX Graph）</td><td><span class="tag t-p1">P1</span></td></tr>
+<tr><td>血红闪 / 震屏 / 后处理</td><td>开场"一击必杀"演出</td><td>脚本 + 后处理，无需外部美术</td><td><span class="tag t-p1">P1</span></td></tr>
+<tr><td>UI：HUD / 对话 / 结局 / 加载</td><td>界面层</td><td>Figma / CSS，可 AI 辅助</td><td><span class="tag t-p1">P1</span></td></tr>
+<tr><td>音效 + BGM</td><td>5 段开场音、金币/脚步/重击、常态曲</td><td>AI 音频 / 音效库 / Web Audio 合成</td><td><span class="tag t-p1">P1</span></td></tr>
+</tbody>
+</table>
+
+<h2>二、回声边境 · Echo Frontier<span class="en">NARRATIVE PROTOTYPE v3 · 资产审计</span></h2>
+
+<h3>现状盘点</h3>
+<div class="grid">
+  <div class="card"><h4>✅ 已完成（可信）</h4><ul>
+    <li>5 天 × 8 NPC × 3 选项 × 5 结局，4 条隐藏结局判定链完整</li>
+    <li><b>美术已到位</b>：11 张 AI 图（8 角色立绘 + 3 场景背景），暗黑写实 + 故障艺术，画风高度统一</li>
+    <li>音效为 Web Audio 实时合成，零外部文件；打字机/觉醒滤镜/数值跳动动效齐备</li>
+  </ul></div>
+  <div class="card"><h4>⚠️ 核心缺口</h4><ul>
+    <li><b>1.2MB 单文件</b>：11 张图 base64 内联，首屏慢、无法缓存与懒加载</li>
+    <li>无存档、无移动端适配、无可访问性（全内联 onclick）</li>
+    <li>觉醒态靠 CSS <code>hue-rotate</code> 滤镜模拟，缺专用立绘</li>
+    <li>5 个结局共用 <code>bg_square</code> 一张背景</li>
+  </ul></div>
+</div>
+
+<h3>优化清单</h3>
+<table>
+<thead><tr><th>级</th><th>项</th><th>问题与动作</th></tr></thead>
+<tbody>
+<tr><td><span class="tag t-p0">P0</span></td><td>体积 / 性能</td><td>11 张图 base64 内联撑到 1.2MB。拆成外部图片 + CDN/相对路径，加懒加载与缓存。</td></tr>
+<tr><td><span class="tag t-p0">P0</span></td><td>打字机竞态</td><td><code>openScene()</code> 连续两次 <code>typeWriter</code>（L764 空串 + L766 正文），切场景旧定时器未清，快速点击文字错乱。加全局 timer 句柄，切换前 clear。</td></tr>
+<tr><td><span class="tag t-p1">P1</span></td><td>存档</td><td>刷新即丢进度；5 天流程较长，建议 localStorage 存 state。</td></tr>
+<tr><td><span class="tag t-p1">P1</span></td><td>台词内容浪费</td><td>凯恩、七号 <code>daily</code> 前 4 行是"<code>（放纵值≥30解锁）</code>"占位符，被 L763 兜底统一替换成最后一行——前 4 天两人台词重复。建议补齐分层台词。</td></tr>
+<tr><td><span class="tag t-p1">P1</span></td><td>移动端</td><td>立绘固定 300px、地点卡缩略图比例、无触摸优化；需响应式重排。</td></tr>
+<tr><td><span class="tag t-p2">P2</span></td><td>可访问性</td><td>全部内联 onclick、无键盘导航、无 ARIA、无焦点管理；音效开关不持久化。</td></tr>
+<tr><td><span class="tag t-p2">P2</span></td><td>工程化</td><td>NPC 数据与结局文本硬编码在 JS，不利扩展/本地化；innerHTML 拼接需注意后续 XSS。</td></tr>
+</tbody>
+</table>
+
+<h3>美术资源缺口（现有 8+3 张已够用，只补增量）</h3>
+<table>
+<thead><tr><th>资源</th><th>现状</th><th>建议</th><th>级</th></tr></thead>
+<tbody>
+<tr><td>8 角色立绘 + 3 场景背景</td><td><span class="tag t-ok">已有</span> 画风统一、质量可用</td><td>无需重做，仅转外部文件</td><td>—</td></tr>
+<tr><td><b>觉醒态立绘变体 ×8</b></td><td>靠 CSS 滤镜模拟，效果有限</td><td>ComfyUI 按原图 seed 生成"崩坏/觉醒"态，保持角色一致性</td><td><span class="tag t-p1">P1</span></td></tr>
+<tr><td><b>结局插画 ×5</b></td><td>全复用 <code>bg_square</code></td><td>镜像/焚城/逃离/暴君/空循环各 1 张，情绪拉开</td><td><span class="tag t-p1">P1</span></td></tr>
+<tr><td>地点缩略图 ×3–4</td><td>复用角色立绘</td><td>补酒馆/广场/实验室场景缩略图</td><td><span class="tag t-p2">P2</span></td></tr>
+<tr><td>UI 图标集</td><td>用 emoji</td><td>定制 SVG 线性图标，统一视觉语言</td><td><span class="tag t-p2">P2</span></td></tr>
+</tbody>
+</table>
+
+<h2>三、"本地 UE 生成美术资源"怎么理解<span class="en">TECH-STACK CLARIFICATION</span></h2>
+
+<div class="callout">
+<b>技术栈事实：</b>财富轮回 = Unity 2021.3 LTS（C#，ScriptableObject + EventBus）+ HTML Canvas 原型；回声边境 = 纯 HTML/CSS/JS 单文件。<b>两者均无 UE 工程</b>，也没有需要 UE 运行时的功能。
+</div>
+
+<table>
+<thead><tr><th>你的可能意图</th><th>可行性判断</th><th>建议</th></tr></thead>
+<tbody>
+<tr><td><b>A. 本地 AI 出图</b><br>（ComfyUI，5060Ti 8G）</td><td><span class="tag t-ok">最推荐</span> 已验证有效——回声边境 11 张图就是这个路子</td><td>财富轮回的 2D 立绘/背景/UI、回声边境的觉醒态与结局插画，全部 ComfyUI 生成。3D 模型/VFX 它不擅长，另走工具。</td></tr>
+<tr><td><b>B. 用 UE 制作美术</b><br>（场景/角色/Niagara）</td><td><span class="tag t-p1">可选</span> UE 的 PCG、Niagara、Lumen 确实强</td><td>仅财富轮回的 3D 轮盘场地/Boss 模型/VFX 适合。但 <b>UE→Unity 的 FBX 材质与光照需重做</b>；给网页用还要烘焙成贴图/序列帧，绕远。</td></tr>
+<tr><td><b>C. 整体迁移到 UE</b></td><td><span class="tag t-p0">不建议</span></td><td>37 个 C# 脚本 + EventBus + ScriptableObject + Unity API 需全量重写为 C++/Blueprint，约等于重做；回声边境是叙事网页，迁移毫无收益。</td></tr>
+</tbody>
+</table>
+
+<h3>按资源类型选工具（比绑定引擎更务实）</h3>
+<table>
+<thead><tr><th>资源类型</th><th>推荐工具</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>2D 立绘 / 背景 / 结局插画 / UI</td><td><b>ComfyUI</b>（本地）</td><td>画风已验证、零边际成本、可控 seed 保持角色一致</td></tr>
+<tr><td>3D 角色 / 场景模型</td><td><b>Blender</b> 或 AI3D（Tripo / Meshy）</td><td>直接导出 FBX/GLB 进 Unity，无引擎转换损耗</td></tr>
+<tr><td>VFX / 粒子 / Shader</td><td><b>Unity VFX Graph</b>（若留 Unity）/ Niagara（若用 UE）</td><td>粒子本就该在目标引擎内做，可实时调参</td></tr>
+<tr><td>音频 / BGM</td><td>AI 音频 / 音效库 / Web Audio 合成</td><td>回声边境已用 Web Audio，可直接复用思路</td></tr>
+</tbody>
+</table>
+
+<h2>四、建议执行路线<span class="en">PRIORITY ROADMAP</span></h2>
+<div class="route">
+  <div class="step"><div class="n">STEP 0 · 决策</div><div class="d">拍板旁路漏洞 + 定稿 3 个 PLACEHOLDER 数值。不花美术钱，先清路障。</div></div>
+  <div class="step"><div class="n">STEP 1 · 回声边境</div><div class="d">拆 1.2MB 内联图 → 修打字机竞态 → 加 localStorage 存档。收益最高、成本最低。</div></div>
+  <div class="step"><div class="n">STEP 2 · 财富轮回 P0 美术</div><div class="d">庄家 Boss、劫匪/狗、轮盘场地、安全区绿圈——先做"能玩得像样"的最小集。</div></div>
+  <div class="step"><div class="n">STEP 3 · 开场视听</div><div class="d">接音效、震屏、顿帧、打字机，把 7.5 秒死亡教学做出魂类重量感。</div></div>
+  <div class="step"><div class="n">STEP 4 · 美术增量</div><div class="d">回声边境 8 张觉醒态 + 5 张结局插画（ComfyUI），财富轮回剩余 2D/UI/音频。</div></div>
+  <div class="step"><div class="n">STEP 5 · 打磨</div><div class="d">移动端适配、可访问性、数据配置化、存档与版本管理（Git）。</div></div>
+</div>
+
+<footer>数据来源：财富轮回跨设备交接包（Unity v3.1 / Web v0.1 + 4 份设计文档 + 6 张截图）· 回声边境可玩原型 v3（资料库节点）　|　评估日期 2026-12-06　|　工作区快照，非实时同步</footer>
+
+</div>
+</body>
+</html>
